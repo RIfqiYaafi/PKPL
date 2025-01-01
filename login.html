@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+
+    <!-- Font Awesome CDN Link  -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <!-- Custom CSS File Link  -->
+    <link rel="stylesheet" href="css/login.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <a href="home.html" class="logo">coffee <i class="fas fa-mug-hot"></i></a>
+    </header>
+
+    <!-- LOGIN SECTION -->
+    <section class="login">
+        <h1 class="heading">Login <span>to your account</span></h1>
+
+        <form id="login-form">
+            <div class="input-container">
+                <i class="fas fa-user"></i>
+                <input type="text" id="username" placeholder="Username" required>
+            </div>
+            <div class="input-container">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="password" placeholder="Password" required>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn">Login</button>
+                <p>Don't have an account? <a href="register.html" class="link">Register</a></p>
+            </div>
+        </form>
+        
+    </section>
+
+</body>
+<script>
+    document.getElementById('login-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const username = document.getElementById('username').value;
+    const password = document.getElementById('password').value;
+
+    if (!username || !password) {
+        alert('Please fill in all fields.');
+        return;
+    }
+
+    const data = {
+        username: username,
+        password: password
+    };
+
+    console.log('Sending data:', data); // Debugging: log data yang akan dikirim
+
+    fetch('http://localhost:8000/api/login.php', { // Ganti dengan path PHP Anda
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data)
+    })
+    .then(response => {
+        console.log('Response received:', response); // Debugging: log response dari server
+        if (response.ok) {
+            return response.json();
+        }
+        throw new Error('Network response was not ok');
+    })
+    .then(data => {
+        console.log('Data from server:', data); // Debugging: log data dari server
+        if (data.message === 'Login successful.') {
+            alert('Login successful');
+            window.location.href = 'index.html'; // Ganti dengan halaman menu Anda
+        } else if (data.error) {
+            alert(data.error); // Menampilkan error dari backend
+        }
+    })
+    .catch(error => {
+        console.error('There was a problem with the fetch operation:', error);
+        alert('An error occurred. Please try again.');
+    });
+});
+
+</script>
+
+
+</html>

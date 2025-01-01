@@ -1,0 +1,24 @@
+Array
+(
+    [cartItems] => Array
+        (
+            [0] => Array
+                (
+                    [name] => Strato Wave
+                    [price] => 28
+                    [image] => image/menu-1.png
+                    [quantity] => 1
+                )
+
+            [1] => Array
+                (
+                    [name] => Lahaina
+                    [price] => 23
+                    [image] => image/menu-2.png
+                    [quantity] => 1
+                )
+
+        )
+
+    [userId] => 1
+)

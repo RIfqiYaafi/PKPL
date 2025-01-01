@@ -1,0 +1,5 @@
+UserID: 1, TotalPrice: 28
+UserID: 1, TotalPrice: 23
+UserID: 4, TotalPrice: 28
+UserID: 3, TotalPrice: 28
+UserID: 3, TotalPrice: 23
